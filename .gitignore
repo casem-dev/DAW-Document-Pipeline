@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.env
+.env.*
+*.[pP][dD][fF]
+*.log
+PDF_GENERADOS/
+PDF_GENERADOS_RESPALDO/
+PDF_TUTOR/
+*_v[0-9]*.py
