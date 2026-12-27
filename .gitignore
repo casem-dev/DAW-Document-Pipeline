@@ -11,3 +11,9 @@ PDF_GENERADOS/
 PDF_GENERADOS_RESPALDO/
 PDF_TUTOR/
 *_v[0-9]*.py
+
+# Canvas experimental
+/comprobar_canvas.py
+/inventario_canvas.py
+/probar_descarga_canvas.py
+/actualizar_desde_canvas.py
