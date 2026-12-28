@@ -48,6 +48,7 @@ El lanzador ejecuta los scripts de procesamiento en una carpeta temporal antes d
 | `actualizar_daw.py` | Ejecutar el pipeline en un entorno temporal, validar, respaldar y publicar. |
 | `sincronizar_tutor.py` | Verificar y sincronizar las copias destinadas al tutor. |
 | `automatizar_pipeline.py` | Detectar cambios, programar la ejecución local y consultar su estado. |
+| `rutas_daw.py` | Centralizar la configuración de las rutas de los documentos académicos. |
 
 ## Tecnologías
 
@@ -65,7 +66,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-El proyecto requiere la estructura de carpetas académicas prevista en los scripts. Las ocho carpetas originales de asignaturas deben encontrarse dos niveles por encima de la carpeta que contiene los scripts. Los materiales y la configuración local no se incluyen en el repositorio.
+El pipeline permite configurar la ubicación de los documentos académicos mediante el archivo local `.env.daw_root`, que contiene la ruta absoluta a la carpeta académica.
+
+Si este archivo no existe, se utiliza la estructura original de carpetas, situada dos niveles por encima de los scripts.
+
+Los materiales académicos y la configuración local están excluidos del repositorio.
 
 ## Uso manual
 
@@ -155,18 +160,10 @@ Mientras tanto, la descarga de nuevos temas desde el campus es manual; todos los
 
 ## Autor
 
-**Casem Dev | Estudiante de DAW**
+**Casem Anwar**
+
+Estudiante de Desarrollo de Aplicaciones Web (DAW).
 
 Proyecto de aprendizaje aplicado a la automatización documental, el desarrollo de software y la inteligencia artificial.
 
-## Separación del código y los documentos académicos
-
-El pipeline permite configurar la ubicación de los documentos
-académicos mediante el archivo local `.env.daw_root`, que contiene
-la ruta absoluta a la carpeta académica.
-
-Esta configuración está excluida de Git. Si no existe, se conserva
-la estructura original de carpetas.
-
-La automatización diaria mediante launchd mantiene el horario
-de las 07:30.
+[LinkedIn](https://www.linkedin.com/in/casem-dev)
