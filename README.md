@@ -158,3 +158,15 @@ Mientras tanto, la descarga de nuevos temas desde el campus es manual; todos los
 **Casem Dev | Estudiante de DAW**
 
 Proyecto de aprendizaje aplicado a la automatización documental, el desarrollo de software y la inteligencia artificial.
+
+## Separación del código y los documentos académicos
+
+El pipeline permite configurar la ubicación de los documentos
+académicos mediante el archivo local `.env.daw_root`, que contiene
+la ruta absoluta a la carpeta académica.
+
+Esta configuración está excluida de Git. Si no existe, se conserva
+la estructura original de carpetas.
+
+La automatización diaria mediante launchd mantiene el horario
+de las 07:30.

@@ -4,7 +4,8 @@ from pypdf import PdfWriter
 import re
 
 ruta = Path(__file__).resolve().parent
-ruta_daw = ruta.parent.parent
+from rutas_daw import raiz_academica
+ruta_daw = raiz_academica(ruta)
 
 print("Organizador académico DAW")
 print("Carpeta DAW:", ruta_daw)

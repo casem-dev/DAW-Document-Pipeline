@@ -14,7 +14,9 @@ import tempfile
 
 from pypdf import PdfReader
 
+from rutas_daw import raiz_academica
 BASE = Path(__file__).resolve().parent
+RAIZ = raiz_academica(BASE)
 SCRIPTS = ("organizador_daw.py", "validar_daw.py", "preparar_tutor.py")
 SALIDAS = ("PDF_GENERADOS", "PDF_TUTOR")
 ASIGNATURAS = (
@@ -115,12 +117,15 @@ def main():
         if not (BASE / nombre).is_file():
             raise RuntimeError(f"No se encuentra {nombre} junto al lanzador.")
     for asignatura in ASIGNATURAS:
-        if not (BASE.parent.parent / asignatura).is_dir():
+        if not (RAIZ / asignatura).is_dir():
             raise RuntimeError(f"Falta la carpeta de origen: {asignatura}")
     # Carpeta hermana: conserva la relación ruta.parent.parent de tus scripts.
     # No se reutilizan PDF antiguos en este entorno temporal.
     with tempfile.TemporaryDirectory(prefix=".daw_pipeline_", dir=BASE.parent) as tmp:
         temporal = Path(tmp)
+        shutil.copy2(BASE / 'rutas_daw.py', temporal / 'rutas_daw.py')
+        if (BASE / '.env.daw_root').is_file():
+            shutil.copy2(BASE / '.env.daw_root', temporal / '.env.daw_root')
         for nombre in SCRIPTS:
             shutil.copy2(BASE / nombre, temporal / nombre)
         for nombre in SCRIPTS:

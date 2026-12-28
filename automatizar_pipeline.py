@@ -21,7 +21,8 @@ import tempfile
 import time
 
 BASE = Path(__file__).resolve().parent
-RAIZ = BASE.parent.parent
+from rutas_daw import raiz_academica
+RAIZ = raiz_academica(BASE)
 PYTHON = BASE / ".venv" / "bin" / "python"
 SCRIPT = BASE / "sincronizar_tutor.py"
 ESTADO = BASE / ".env.pipeline_local_estado.json"

@@ -3,7 +3,8 @@ from pypdf import PdfReader
 import unicodedata
 
 ruta = Path(__file__).resolve().parent
-ruta_daw = ruta.parent.parent
+from rutas_daw import raiz_academica
+ruta_daw = raiz_academica(ruta)
 ruta_generados = ruta / "PDF_GENERADOS"
 
 print("VALIDADOR DOCUMENTAL DAW")
